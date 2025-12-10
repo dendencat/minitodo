@@ -1,0 +1,57 @@
+## Ignore Visual Studio/JetBrains
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings
+
+## Build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Tt]est[Rr]esult*/
+[Tt]est[Rr]esults/
+artifacts/
+
+## Package/cache
+packages/
+*.nupkg
+*.snupkg
+*.tgz
+project.lock.json
+project.assets.json
+PackageRoot/
+.nuget/
+.npm/
+node_modules/
+
+## Rider/Resharper caches
+_ReSharper*/
+_ReSharper.Caches/
+resharper-host/
+
+## VS Code
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+## Environment/config
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+*.env
+*.env.*
+
+## Others
+*.log
+*.pid
+*.seed
+*.tmp
+*.bak
+*.swp
+*.DS_Store
+Thumbs.db
