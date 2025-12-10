@@ -1,0 +1,15 @@
+/app/TodoStreakCli/bin/Debug/net9.0/TodoStreakCli
+/app/TodoStreakCli/bin/Debug/net9.0/TodoStreakCli.deps.json
+/app/TodoStreakCli/bin/Debug/net9.0/TodoStreakCli.runtimeconfig.json
+/app/TodoStreakCli/bin/Debug/net9.0/TodoStreakCli.dll
+/app/TodoStreakCli/bin/Debug/net9.0/TodoStreakCli.pdb
+/app/TodoStreakCli/obj/Debug/net9.0/TodoStreakCli.GeneratedMSBuildEditorConfig.editorconfig
+/app/TodoStreakCli/obj/Debug/net9.0/TodoStreakCli.AssemblyInfoInputs.cache
+/app/TodoStreakCli/obj/Debug/net9.0/TodoStreakCli.AssemblyInfo.cs
+/app/TodoStreakCli/obj/Debug/net9.0/TodoStreakCli.csproj.CoreCompileInputs.cache
+/app/TodoStreakCli/obj/Debug/net9.0/TodoStreakCli.sourcelink.json
+/app/TodoStreakCli/obj/Debug/net9.0/TodoStreakCli.dll
+/app/TodoStreakCli/obj/Debug/net9.0/refint/TodoStreakCli.dll
+/app/TodoStreakCli/obj/Debug/net9.0/TodoStreakCli.pdb
+/app/TodoStreakCli/obj/Debug/net9.0/TodoStreakCli.genruntimeconfig.cache
+/app/TodoStreakCli/obj/Debug/net9.0/ref/TodoStreakCli.dll

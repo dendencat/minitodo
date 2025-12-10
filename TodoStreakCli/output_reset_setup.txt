@@ -1,0 +1,5 @@
+=== ToDo Streak CLI ===
+コマンド: list, add <内容>, complete <番号>, quit
+> [DEBUG] Moved LastStreakUpdate and LastLoginDate back 1 day.
+> [DEBUG] Moved LastStreakUpdate and LastLoginDate back 1 day.
+>

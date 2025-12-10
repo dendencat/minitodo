@@ -1,0 +1,7 @@
+debug-set-streak 2
+add T1
+complete 1
+list
+debug-forward-day
+debug-forward-day
+quit
