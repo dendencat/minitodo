@@ -1,0 +1,15 @@
+=== ToDo Streak CLI ===
+コマンド: list, add <内容>, complete <番号>, quit
+> [DEBUG] Streak set to 2
+> 追加しました: T1
+> 完了: T1
+[達成] Streak更新！ 現在のStreak: 3日
+[ボーナス] 3日連続達成！ フリーズを獲得しました！ (現在: 1個)
+>
+[ステータス] Streak: 3日 | フリーズ: 1個
+--------------------------------
+(タスクはありません)
+--------------------------------
+> [DEBUG] Moved LastStreakUpdate and LastLoginDate back 1 day.
+> [DEBUG] Moved LastStreakUpdate and LastLoginDate back 1 day.
+>

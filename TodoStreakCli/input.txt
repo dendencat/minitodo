@@ -1,0 +1,10 @@
+add Task1
+add Task2
+add Task3
+add Task4
+list
+complete 1
+list
+complete 1
+list
+quit
