@@ -45,7 +45,7 @@ appsettings.Local.json
 secrets.json
 *.env
 *.env.*
-tasks.json
+**/tasks.json
 
 ## Others
 *.log

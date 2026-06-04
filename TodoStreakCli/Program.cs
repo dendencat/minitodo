@@ -1,103 +1,89 @@
-using System;
-using System.Linq;
+using TodoStreak.Core;
 
-namespace TodoStreakCli
+namespace TodoStreakCli;
+
+internal static class Program
 {
-    class Program
+    private static void Main()
     {
-        static void Main(string[] args)
+        var app = new TodoAppService();
+        PrintMessages(app.ProcessStartup());
+
+        Console.WriteLine("=== ToDo Streak CLI ===");
+        Console.WriteLine("Commands: list, add <task>, complete <number>, quit");
+
+        var running = true;
+        while (running)
         {
-            var storage = new StorageService();
-            var data = storage.Load();
-            var streakService = new StreakService(data);
-
-            // Startup checks
-            streakService.ProcessStartup();
-            storage.Save(data);
-
-            Console.WriteLine("=== ToDo Streak CLI ===");
-            Console.WriteLine("コマンド: list, add <内容>, complete <番号>, quit");
-
-            bool running = true;
-            while (running)
+            Console.Write("> ");
+            var line = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(line))
             {
-                Console.Write("> ");
-                var line = Console.ReadLine();
-                if (string.IsNullOrWhiteSpace(line)) continue;
+                continue;
+            }
 
-                var parts = line.Split(' ', 2);
-                var command = parts[0].ToLower();
-                var arg = parts.Length > 1 ? parts[1] : "";
+            var parts = line.Split(' ', 2);
+            var command = parts[0].ToLowerInvariant();
+            var arg = parts.Length > 1 ? parts[1] : string.Empty;
 
-                switch (command)
-                {
-                    case "quit":
-                    case "exit":
-                        running = false;
-                        break;
+            switch (command)
+            {
+                case "quit":
+                case "exit":
+                    running = false;
+                    break;
 
-                    case "list":
-                    case "ls":
-                        ShowStatus(data);
-                        break;
+                case "list":
+                case "ls":
+                    ShowStatus(app.Data);
+                    break;
 
-                    case "add":
-                        if (string.IsNullOrWhiteSpace(arg))
-                        {
-                            Console.WriteLine("エラー: タスク内容を入力してください。");
-                            break;
-                        }
-                        if (data.Tasks.Count >= 3)
-                        {
-                            Console.WriteLine("エラー: タスクは3つまでしか登録できません。何かを完了させてください。");
-                        }
-                        else
-                        {
-                            data.Tasks.Add(arg);
-                            storage.Save(data);
-                            Console.WriteLine($"追加しました: {arg}");
-                        }
-                        break;
+                case "add":
+                    PrintMessages(app.AddTask(arg));
+                    break;
 
-                    case "complete":
-                        if (int.TryParse(arg, out int index) && index >= 1 && index <= data.Tasks.Count)
-                        {
-                            var removed = data.Tasks[index - 1];
-                            data.Tasks.RemoveAt(index - 1);
-                            Console.WriteLine($"完了: {removed}");
+                case "complete":
+                    if (int.TryParse(arg, out var index))
+                    {
+                        PrintMessages(app.CompleteTask(index - 1));
+                    }
+                    else
+                    {
+                        Console.WriteLine("Error: invalid task number. Use list to confirm the number.");
+                    }
+                    break;
 
-                            streakService.CompleteTask();
-                            storage.Save(data);
-                        }
-                        else
-                        {
-                            Console.WriteLine("エラー: 無効なタスク番号です。listで確認してください。");
-                        }
-                        break;
+                default:
+                    Console.WriteLine("Unknown command.");
+                    break;
+            }
+        }
+    }
 
-                    default:
-                        Console.WriteLine("不明なコマンドです。");
-                        break;
-                }
+    private static void ShowStatus(TodoData data)
+    {
+        Console.WriteLine($"\n[Status] Streak: {data.CurrentStreak} days | Freeze: {data.FreezeCount}");
+        Console.WriteLine("--------------------------------");
+        if (data.Tasks.Count == 0)
+        {
+            Console.WriteLine("(No tasks)");
+        }
+        else
+        {
+            for (var i = 0; i < data.Tasks.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {data.Tasks[i]}");
             }
         }
 
-        static void ShowStatus(TodoData data)
+        Console.WriteLine("--------------------------------");
+    }
+
+    private static void PrintMessages(TodoOperationResult result)
+    {
+        foreach (var message in result.Messages)
         {
-            Console.WriteLine($"\n[ステータス] Streak: {data.CurrentStreak}日 | フリーズ: {data.FreezeCount}個");
-            Console.WriteLine("--------------------------------");
-            if (data.Tasks.Count == 0)
-            {
-                Console.WriteLine("(タスクはありません)");
-            }
-            else
-            {
-                for (int i = 0; i < data.Tasks.Count; i++)
-                {
-                    Console.WriteLine($"{i + 1}. {data.Tasks[i]}");
-                }
-            }
-            Console.WriteLine("--------------------------------");
+            Console.WriteLine(result.Success ? message : $"Error: {message}");
         }
     }
 }
